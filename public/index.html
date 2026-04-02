@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="SA Lonas — O maior distribuidor de lonas e coberturas do Centro-Oeste. Orçamento instantâneo."/>
+<title>SA Lonas — Consultor Inteligente de Coberturas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:#080808; --bg2:#0F0F0F; --card:#161616; --border:#262626;
+  --amber:#F59E0B; --amber-l:#FCD34D; --amber-d:#B45309;
+  --green:#22C55E; --red:#EF4444;
+  --text:#F2F2F2; --muted:#6B6B6B; --muted2:#303030;
+  --r:14px; --r-sm:8px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-thumb{background:var(--amber-d);border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:14px 5%;background:rgba(8,8,8,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.75rem;letter-spacing:3px;text-decoration:none}
+.nav-logo .sa{color:var(--amber)}.nav-logo .lon{color:var(--text)}
+.nav-links{display:flex;align-items:center;gap:24px;list-style:none}
+.nav-links a{color:var(--muted);font-size:.85rem;text-decoration:none;transition:color .2s;font-weight:500}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{display:flex;align-items:center;gap:8px;background:var(--amber);color:#000;font-weight:700;font-size:.85rem;padding:10px 22px;border-radius:50px;border:none;cursor:pointer;transition:transform .2s,box-shadow .2s;text-transform:uppercase;letter-spacing:.5px;font-family:'Outfit',sans-serif}
+.nav-cta:hover{transform:scale(1.04);box-shadow:0 4px 20px rgba(245,158,11,.45)}
+@media(max-width:640px){.nav-links{display:none}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:110px 5% 70px;position:relative;overflow:hidden}
+.hero-bg-img{position:absolute;inset:0;z-index:0;background-image:url('https://www.salonas.com.br/images/gallery/4.jpg');background-size:cover;background-position:center;filter:brightness(.18) saturate(.5)}
+.hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(8,8,8,.96) 0%,rgba(8,8,8,.7) 60%,rgba(8,8,8,.4) 100%),radial-gradient(ellipse 50% 70% at 0% 50%,rgba(245,158,11,.06) 0%,transparent 70%)}
+.hero-grid{position:absolute;inset:0;z-index:1;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:50px 50px;mask-image:radial-gradient(ellipse 90% 90% at 0% 50%,black 20%,transparent 80%)}
+.hero-content{position:relative;z-index:2;max-width:680px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);color:var(--amber);font-size:.75rem;font-weight:700;padding:6px 14px;border-radius:50px;margin-bottom:24px;text-transform:uppercase;letter-spacing:1px;animation:fadeUp .5s ease both}
+.hero-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--amber);animation:pulseDot 1.5s infinite}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.7)}}
+h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.2rem,9vw,7rem);line-height:.92;letter-spacing:1px;animation:fadeUp .5s .08s ease both}
+h1 em{font-style:normal;color:var(--amber);display:block}
+h1 .outline{-webkit-text-stroke:2px var(--muted2);color:transparent;display:block}
+.hero-sub{margin-top:20px;font-size:1.05rem;color:var(--muted);max-width:520px;line-height:1.75;animation:fadeUp .5s .16s ease both}
+.hero-sub strong{color:var(--text);font-weight:600}
+.hero-actions{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;animation:fadeUp .5s .22s ease both}
+.btn-primary{display:flex;align-items:center;gap:10px;background:var(--amber);color:#000;font-weight:700;font-size:1rem;padding:15px 30px;border-radius:50px;border:none;cursor:pointer;transition:transform .2s,box-shadow .2s;text-transform:uppercase;letter-spacing:.5px;font-family:'Outfit',sans-serif}
+.btn-primary:hover{transform:scale(1.04);box-shadow:0 8px 32px rgba(245,158,11,.45)}
+.btn-ghost{display:flex;align-items:center;gap:8px;background:transparent;color:var(--muted);font-size:.9rem;padding:13px 22px;border-radius:50px;border:1px solid var(--border);cursor:pointer;transition:border-color .2s,color .2s;font-family:'Outfit',sans-serif}
+.btn-ghost:hover{border-color:var(--amber);color:var(--amber)}
+.hero-trust{margin-top:48px;display:flex;flex-wrap:wrap;gap:28px;animation:fadeUp .5s .3s ease both}
+.trust-item .num{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--amber);line-height:1}
+.trust-item .lbl{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:3px}
+
+/* Hero aside */
+.hero-aside{position:absolute;right:4%;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;gap:14px;animation:fadeR .7s .4s ease both}
+@media(max-width:960px){.hero-aside{display:none}}
+.aside-chat{background:var(--card);border:1px solid rgba(245,158,11,.3);border-radius:var(--r);padding:16px;width:280px;box-shadow:0 8px 40px rgba(0,0,0,.5)}
+.ac-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ac-av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--amber),var(--amber-d));display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.ac-name{font-weight:700;font-size:.88rem}
+.ac-status{font-size:.68rem;color:var(--green);display:flex;align-items:center;gap:4px}
+.ac-status::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--green);display:block}
+.ac-bub{background:var(--bg2);border-radius:8px 8px 8px 2px;padding:10px 12px;font-size:.82rem;line-height:1.5}
+.ac-typing{display:flex;gap:4px;align-items:center;margin-top:10px}
+.ac-dot{width:5px;height:5px;border-radius:50%;background:var(--amber);animation:typing 1.2s infinite}
+.ac-dot:nth-child(2){animation-delay:.2s}.ac-dot:nth-child(3){animation-delay:.4s}
+@keyframes typing{0%,60%,100%{opacity:.3;transform:scale(.75)}30%{opacity:1;transform:scale(1)}}
+.aside-stat{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px 18px;width:280px;position:relative}
+.aside-stat.hl{border-color:rgba(245,158,11,.35)}
+.as-badge{position:absolute;top:-9px;right:12px;background:var(--amber);color:#000;font-size:.6rem;font-weight:700;padding:3px 8px;border-radius:50px;text-transform:uppercase}
+.as-lbl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.as-val{font-size:1rem;font-weight:700}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fadeR{from{opacity:0;transform:translate(20px,-50%)}to{opacity:1;transform:translate(0,-50%)}}
+
+/* BRAND STRIP */
+.brand-strip{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg2);padding:18px 5%;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.bs-label{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.bs-sep{width:1px;height:20px;background:var(--border)}
+.bs-items{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.bs-item{font-size:.78rem;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:6px}
+.bs-item::before{content:"✓";color:var(--amber);font-weight:700}
+
+/* SECTIONS */
+section{padding:80px 5%}
+.s-tag{display:inline-flex;align-items:center;gap:7px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--amber);margin-bottom:14px}
+.s-tag::before{content:"";display:block;width:20px;height:2px;background:var(--amber)}
+h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,5vw,3.8rem);line-height:1;color:var(--text);margin-bottom:12px}
+h2 .acc{color:var(--amber)}
+.s-sub{font-size:.95rem;color:var(--muted);max-width:520px;line-height:1.7}
+
+/* HOW IT WORKS */
+#como-funciona{background:var(--bg2)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:48px}
+.step-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:28px 24px;position:relative;transition:border-color .3s}
+.step-card:hover{border-color:rgba(245,158,11,.35)}
+.step-n{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;line-height:1;color:rgba(245,158,11,.1);position:absolute;top:16px;right:20px}
+.step-icon{font-size:1.8rem;margin-bottom:14px}
+.step-card h3{font-size:1rem;font-weight:700;margin-bottom:8px}
+.step-card p{font-size:.85rem;color:var(--muted);line-height:1.6}
+
+/* PRODUCTS */
+#produtos .prod-header{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:40px}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.prod-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:transform .3s,border-color .3s,box-shadow .3s;position:relative}
+.prod-card:hover{transform:translateY(-5px);border-color:rgba(245,158,11,.4);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.prod-img{height:185px;overflow:hidden;position:relative}
+.prod-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.prod-card:hover .prod-img img{transform:scale(1.06)}
+.prod-img-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(10,10,10,.9))}
+.prod-tag{position:absolute;top:12px;left:12px;background:rgba(245,158,11,.9);color:#000;font-size:.62rem;font-weight:700;padding:3px 9px;border-radius:50px;text-transform:uppercase;letter-spacing:.5px}
+.prod-info{padding:18px}
+.prod-info h3{font-size:.98rem;font-weight:700;margin-bottom:5px}
+.prod-info p{font-size:.82rem;color:var(--muted);line-height:1.5}
+.prod-price{display:inline-block;margin-top:10px;background:rgba(245,158,11,.1);color:var(--amber);font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:5px}
+.prod-btn{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;background:transparent;color:var(--amber);border:1px solid rgba(245,158,11,.4);padding:9px 0;width:100%;border-radius:var(--r-sm);font-size:.82rem;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s;font-family:'Outfit',sans-serif}
+.prod-btn:hover{background:var(--amber);color:#000;border-color:var(--amber)}
+
+/* GALLERY */
+.gallery-row{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:60px;border-radius:var(--r);overflow:hidden}
+@media(max-width:640px){.gallery-row{grid-template-columns:repeat(2,1fr)}}
+.gallery-cell{position:relative;overflow:hidden;aspect-ratio:4/3}
+.gallery-cell img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .3s;filter:brightness(.8)}
+.gallery-cell:hover img{transform:scale(1.08);filter:brightness(1)}
+.gallery-cell-lbl{position:absolute;bottom:0;left:0;right:0;padding:20px 12px 12px;background:linear-gradient(to top,rgba(0,0,0,.85),transparent);font-size:.78rem;font-weight:700;color:var(--text);opacity:0;transition:opacity .3s}
+.gallery-cell:hover .gallery-cell-lbl{opacity:1}
+
+/* ABOUT */
+#sobre{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:48px}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr}}
+.about-text p{font-size:.95rem;color:var(--muted);line-height:1.8;margin-bottom:16px}
+.about-text strong{color:var(--text)}
+.proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.proof-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:22px 18px;text-align:center;transition:border-color .3s}
+.proof-card:hover{border-color:rgba(245,158,11,.3)}
+.proof-n{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--amber);line-height:1}
+.proof-card p{font-size:.78rem;color:var(--muted);margin-top:6px;line-height:1.4}
+.brands-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.brand-chip{background:var(--card);border:1px solid var(--border);border-radius:var(--r-sm);padding:7px 13px;font-size:.78rem;font-weight:700;color:var(--muted);transition:border-color .2s,color .2s}
+.brand-chip:hover{border-color:var(--amber);color:var(--amber)}
+
+/* FINAL CTA */
+.final-cta{text-align:center;background:linear-gradient(135deg,rgba(245,158,11,.07) 0%,transparent 60%);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.final-cta .big{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,4rem);display:block;margin-bottom:12px}
+.final-cta p{color:var(--muted);max-width:480px;margin:0 auto 32px;font-size:.98rem}
+
+/* FOOTER */
+footer{padding:40px 5% 28px;border-top:1px solid var(--border)}
+.footer-top{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;margin-bottom:32px}
+@media(max-width:640px){.footer-top{grid-template-columns:1fr}}
+.f-logo{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:3px;margin-bottom:10px}
+.f-logo span{color:var(--amber)}
+.f-tagline{font-size:.8rem;color:var(--muted);line-height:1.6;max-width:220px}
+.f-col h4{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:14px}
+.f-col a{display:block;color:var(--muted);font-size:.85rem;text-decoration:none;margin-bottom:8px;transition:color .2s}
+.f-col a:hover{color:var(--amber)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.footer-bottom p{font-size:.75rem;color:var(--muted2)}
+
+/* FAB */
+#chat-fab{position:fixed;bottom:28px;right:28px;z-index:9999;width:62px;height:62px;border-radius:50%;background:var(--amber);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 4px 28px rgba(245,158,11,.55);transition:transform .3s,box-shadow .3s}
+#chat-fab:hover{transform:scale(1.08);box-shadow:0 6px 36px rgba(245,158,11,.7)}
+.fab-ring{position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--amber);animation:ring 2.2s infinite;opacity:0}
+@keyframes ring{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.55);opacity:0}}
+.fab-badge{position:absolute;top:-5px;right:-5px;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font-size:.62rem;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg)}
+
+/* CHAT WINDOW */
+#chat-window{position:fixed;bottom:108px;right:28px;z-index:9998;width:min(92vw,400px);height:min(80vh,640px);background:var(--bg2);border:1px solid var(--border);border-radius:20px;display:flex;flex-direction:column;box-shadow:0 20px 80px rgba(0,0,0,.75);transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .25s;transform-origin:bottom right;overflow:hidden}
+#chat-window.hidden{transform:scale(.8) translateY(24px);opacity:0;pointer-events:none}
+.cht-hdr{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;background:var(--card);flex-shrink:0}
+.cht-av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--amber),var(--amber-d));display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.cht-inf{flex:1}
+.cht-name{font-weight:700;font-size:.93rem}
+.cht-st{font-size:.7rem;color:var(--green);display:flex;align-items:center;gap:5px}
+.cht-st::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);display:block}
+.cht-close{background:none;border:none;cursor:pointer;color:var(--muted);font-size:1.1rem;padding:6px;border-radius:6px;transition:color .2s}
+.cht-close:hover{color:var(--text)}
+.cht-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.cht-msgs::-webkit-scrollbar{width:3px}
+.cht-msgs::-webkit-scrollbar-thumb{background:var(--border)}
+.msg{display:flex;gap:7px;animation:msgIn .28s ease both}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg.user{flex-direction:row-reverse}
+.m-av{width:28px;height:28px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--amber),var(--amber-d));display:flex;align-items:center;justify-content:center;font-size:.72rem;margin-top:2px}
+.msg.user .m-av{background:var(--muted2)}
+.m-wrap{max-width:84%}
+.m-bub{padding:10px 13px;border-radius:13px 13px 13px 3px;font-size:.86rem;line-height:1.55;background:var(--card);border:1px solid var(--border);color:var(--text)}
+.msg.user .m-bub{background:var(--amber);color:#000;border-color:var(--amber);border-radius:13px 13px 3px 13px;font-weight:500}
+.m-time{font-size:.62rem;color:var(--muted2);margin-top:3px}
+.msg.user .m-time{text-align:right}
+.qrs{display:flex;flex-wrap:wrap;gap:7px;padding:4px 14px 10px}
+.qr{background:transparent;border:1px solid rgba(245,158,11,.5);color:var(--amber);font-size:.79rem;font-weight:600;padding:6px 13px;border-radius:50px;cursor:pointer;transition:background .18s,color .18s;font-family:'Outfit',sans-serif}
+.qr:hover,.qr:active{background:var(--amber);color:#000}
+.q-card{background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.25);border-radius:var(--r-sm);padding:14px;margin-top:10px}
+.q-title{font-size:.7rem;text-transform:uppercase;letter-spacing:1px;color:var(--amber);font-weight:700;margin-bottom:10px}
+.wpp-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;background:#25D366;color:#fff;border:none;cursor:pointer;padding:12px;border-radius:var(--r-sm);font-size:.88rem;font-weight:700;font-family:'Outfit',sans-serif;transition:filter .2s;text-decoration:none}
+.wpp-btn:hover{filter:brightness(1.1)}
+.typing-row{display:flex;gap:7px}
+.typing-bub{display:flex;gap:5px;align-items:center;padding:11px 14px;background:var(--card);border:1px solid var(--border);border-radius:13px 13px 13px 3px;animation:msgIn .28s ease both}
+.ti-dot{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:typing 1.2s infinite}
+.ti-dot:nth-child(2){animation-delay:.2s}.ti-dot:nth-child(3){animation-delay:.4s}
+.cht-inp{padding:12px 14px;border-top:1px solid var(--border);display:flex;gap:9px;align-items:flex-end;background:var(--card);flex-shrink:0}
+#chat-input{flex:1;background:var(--bg2);border:1px solid var(--border);color:var(--text);font-family:'Outfit',sans-serif;font-size:.87rem;padding:10px 13px;border-radius:10px;resize:none;outline:none;min-height:40px;max-height:100px;line-height:1.4;transition:border-color .2s}
+#chat-input::placeholder{color:var(--muted2)}
+#chat-input:focus{border-color:var(--amber)}
+#send-btn{width:40px;height:40px;background:var(--amber);border:none;border-radius:10px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .2s}
+#send-btn:hover{transform:scale(1.06)}
+#send-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+@media(max-width:600px){
+  nav{padding:12px 4%}
+  .hero{padding:90px 4% 56px}
+  section{padding:56px 4%}
+  #chat-window{bottom:0;right:0;left:0;width:100%;border-radius:20px 20px 0 0;height:80vh;transform-origin:bottom center}
+  #chat-fab{bottom:20px;right:18px}
+  h2{font-size:2rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#"><span class="sa">SA</span><span class="lon"> LONAS</span></a>
+  <ul class="nav-links">
+    <li><a href="#como-funciona">Como funciona</a></li>
+    <li><a href="#produtos">Produtos</a></li>
+    <li><a href="#sobre">A empresa</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openChat()">💬 Orçamento grátis</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><div class="dot"></div>Consultor disponível 24h</div>
+    <h1>
+      <span>A cobertura</span>
+      <em>perfeita</em>
+      <span class="outline">para seu projeto</span>
+    </h1>
+    <p class="hero-sub">Somos o <strong>maior distribuidor de lonas e suprimentos para coberturas do Centro-Oeste</strong>. Nosso consultor inteligente entende seu projeto, recomenda o produto certo e gera o orçamento na hora.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="openChat()">💬 Quero meu orçamento agora</button>
+      <button class="btn-ghost" onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">Ver produtos →</button>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item"><div class="num">+20</div><div class="lbl">Anos de mercado</div></div>
+      <div class="trust-item"><div class="num">3min</div><div class="lbl">Orçamento na hora</div></div>
+      <div class="trust-item"><div class="num">2</div><div class="lbl">Unidades GO e DF</div></div>
+      <div class="trust-item"><div class="num">100%</div><div class="lbl">Sob medida</div></div>
+    </div>
+  </div>
+  <div class="hero-aside">
+    <div class="aside-chat">
+      <div class="ac-head">
+        <div class="ac-av">🤖</div>
+        <div><div class="ac-name">Léo — SA Lonas</div><div class="ac-status">Online agora</div></div>
+      </div>
+      <div class="ac-bub">Olá! Qual cobertura você precisa? Posso calcular o orçamento agora mesmo 👇</div>
+      <div class="ac-typing"><div class="ac-dot"></div><div class="ac-dot"></div><div class="ac-dot"></div></div>
+    </div>
+    <div class="aside-stat hl">
+      <div class="as-badge">Orçamento gerado</div>
+      <div class="as-lbl">Lona Vinsol FL — 6×4m</div>
+      <div class="as-val">R$ 684,00 no Pix ✓</div>
+    </div>
+    <div class="aside-stat">
+      <div class="as-lbl">Status do pedido</div>
+      <div class="as-val" style="color:var(--green)">Confirmado — entrega 2 dias 🚚</div>
+    </div>
+  </div>
+</section>
+
+<div class="brand-strip">
+  <span class="bs-label">Marcas</span>
+  <div class="bs-sep"></div>
+  <div class="bs-items">
+    <span class="bs-item">Durasol</span>
+    <span class="bs-item">Vinsol</span>
+    <span class="bs-item">Brasil Fort</span>
+    <span class="bs-item">Polilight</span>
+    <span class="bs-item">Lowick</span>
+    <span class="bs-item">Locomotiva</span>
+  </div>
+</div>
+
+<section id="como-funciona">
+  <div class="s-tag">Como funciona</div>
+  <h2>Orçamento em <span class="acc">3 minutos.</span></h2>
+  <p class="s-sub">Sem ligação, sem formulário, sem esperar. Nosso consultor faz tudo no chat.</p>
+  <div class="steps">
+    <div class="step-card"><div class="step-n">01</div><div class="step-icon">💬</div><h3>Converse com o Léo</h3><p>Diga qual é o seu projeto — garagem, caminhão, piscina, tenda. O Léo entende tudo.</p></div>
+    <div class="step-card"><div class="step-n">02</div><div class="step-icon">📐</div><h3>Informe as medidas</h3><p>Largura e comprimento em metros. O Léo recomenda o melhor produto e calcula o valor.</p></div>
+    <div class="step-card"><div class="step-n">03</div><div class="step-icon">💰</div><h3>Receba o orçamento</h3><p>Valor estimado, desconto no Pix e prazo de entrega — tudo na tela, na hora.</p></div>
+    <div class="step-card"><div class="step-n">04</div><div class="step-icon">✅</div><h3>Confirme o pedido</h3><p>Escolha a forma de pagamento e finalize. Nossa equipe cuida do resto.</p></div>
+  </div>
+</section>
+
+<section id="produtos">
+  <div class="prod-header">
+    <div><div class="s-tag">Produtos</div><h2>O que você <span class="acc">precisa?</span></h2></div>
+    <p class="s-sub" style="margin:0">Clique em qualquer produto para iniciar o atendimento.</p>
+  </div>
+  <div class="prod-grid" id="prod-grid"></div>
+  <div class="gallery-row">
+    <div class="gallery-cell"><img src="https://www.salonas.com.br/images/gallery/1.jpg" alt="Toldo" loading="lazy"/><div class="gallery-cell-lbl">Toldos e coberturas</div></div>
+    <div class="gallery-cell"><img src="https://www.salonas.com.br/images/gallery/9.jpg" alt="Policarbonato" loading="lazy"/><div class="gallery-cell-lbl">Policarbonato curvado</div></div>
+    <div class="gallery-cell"><img src="https://www.salonas.com.br/images/gallery/7.jpg" alt="Tenda" loading="lazy"/><div class="gallery-cell-lbl">Lonas para tendas</div></div>
+    <div class="gallery-cell"><img src="https://www.salonas.com.br/images/gallery/4.jpg" alt="Cobertura" loading="lazy"/><div class="gallery-cell-lbl">Grandes coberturas</div></div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="s-tag">A empresa</div>
+      <h2>20 anos <span class="acc">de confiança.</span></h2>
+      <p>A SA Lonas é o <strong>maior distribuidor de lonas e suprimentos para coberturas do Centro-Oeste</strong>. Com unidades em Goiânia e Taguatinga/DF, atendemos desde o profissional instalador até o cliente final.</p>
+      <p>Desde 2004, construímos uma reputação sólida baseada em qualidade de produto, variedade de estoque e atendimento que realmente resolve.</p>
+      <div class="brands-row">
+        <span class="brand-chip">Durasol</span><span class="brand-chip">Vinsol</span><span class="brand-chip">Brasil Fort</span><span class="brand-chip">Polilight</span><span class="brand-chip">Lowick</span><span class="brand-chip">Locomotiva</span>
+      </div>
+    </div>
+    <div class="proof-grid">
+      <div class="proof-card"><div class="proof-n">+20</div><p>anos no mercado de coberturas</p></div>
+      <div class="proof-card"><div class="proof-n">2</div><p>unidades GO e DF</p></div>
+      <div class="proof-card"><div class="proof-n">100+</div><p>produtos em estoque permanente</p></div>
+      <div class="proof-card"><div class="proof-n">24h</div><p>consultor disponível todos os dias</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <span class="big">Seu projeto merece<br><span style="color:var(--amber)">a lona certa.</span></span>
+  <p>Converse com o Léo agora mesmo. Grátis, rápido, sem compromisso.</p>
+  <button class="btn-primary" style="margin:0 auto" onclick="openChat()">💬 Iniciar orçamento gratuito</button>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="f-logo">SA <span>LONAS</span></div>
+      <p class="f-tagline">O maior distribuidor de lonas e suprimentos para coberturas do Centro-Oeste.</p>
+    </div>
+    <div class="f-col">
+      <h4>Contato</h4>
+      <a href="https://wa.me/556239996373" target="_blank">📍 Goiânia: (62) 3999-6373</a>
+      <a href="https://wa.me/556137739660" target="_blank">📍 Brasília: (61) 3773-9660</a>
+      <a href="https://instagram.com/salonas15" target="_blank">📸 @salonas15</a>
+    </div>
+    <div class="f-col">
+      <h4>Links</h4>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#sobre">A empresa</a>
+      <a href="https://catalogo.salonas.com.br" target="_blank">Catálogo completo</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 SA Lonas — Grupo SA Lonas LTDA. Goiânia, GO.</p>
+    <p>🤖 Consultor inteligente powered by Anthropic Claude</p>
+  </div>
+</footer>
+
+<button id="chat-fab" onclick="toggleChat()" aria-label="Abrir chat">
+  <div class="fab-ring"></div>
+  <span id="fab-icon">💬</span>
+  <div class="fab-badge" id="fab-badge">1</div>
+</button>
+
+<div id="chat-window" class="hidden">
+  <div class="cht-hdr">
+    <div class="cht-av">🤖</div>
+    <div class="cht-inf">
+      <div class="cht-name">Léo — Consultor SA Lonas</div>
+      <div class="cht-st">Online agora</div>
+    </div>
+    <button class="cht-close" onclick="closeChat()">✕</button>
+  </div>
+  <div class="cht-msgs" id="cht-msgs"></div>
+  <div id="qr-zone"></div>
+  <div class="cht-inp">
+    <textarea id="chat-input" placeholder="Digite sua mensagem..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+    <button id="send-btn" onclick="sendUserMsg()">➤</button>
+  </div>
+</div>
+
+<script>
+// ── CONFIG — sem secrets aqui, tudo no servidor ───────────────
+const WPP_GO = '556239996373';
+const WPP_DF = '556137739660';
+
+const PRODUCTS = [
+  {name:'Lonas para Cobertura',desc:'Garagens, galpões, residências e comércio',price:'a partir de R$ 22/m²',img:'https://www.salonas.com.br/images/gallery/2.jpg',tag:'cobertura',badge:'Mais vendido'},
+  {name:'Lonas para Caminhão',desc:'Linha Brasil Fort — reforçada e impermeável',price:'a partir de R$ 32/m²',img:'https://www.salonas.com.br/images/gallery/10.jpg',tag:'caminhão',badge:''},
+  {name:'Toldos Completos',desc:'Com estrutura e instalação inclusa',price:'a partir de R$ 120/m²',img:'https://www.salonas.com.br/images/gallery/1.jpg',tag:'toldo',badge:''},
+  {name:'Lonas para Tendas',desc:'Eventos, feiras, festas e exposições',price:'a partir de R$ 28/m²',img:'https://www.salonas.com.br/images/gallery/7.jpg',tag:'tenda',badge:''},
+  {name:'Capa para Piscina',desc:'Proteção, segurança e economia de água',price:'a partir de R$ 18/m²',img:'https://www.salonas.com.br/images/gallery/3.jpg',tag:'piscina',badge:''},
+  {name:'Policarbonato',desc:'Alta durabilidade com passagem de luz natural',price:'a partir de R$ 65/m²',img:'https://www.salonas.com.br/images/gallery/8.jpg',tag:'policarbonato',badge:'Premium'},
+];
+
+// Render products
+const grid = document.getElementById('prod-grid');
+PRODUCTS.forEach(p => {
+  grid.innerHTML += `
+  <div class="prod-card" onclick="openChatWithProduct('${p.tag}')">
+    <div class="prod-img">
+      <img src="${p.img}" alt="${p.name}" loading="lazy"/>
+      <div class="prod-img-overlay"></div>
+      ${p.badge ? `<span class="prod-tag">${p.badge}</span>` : ''}
+    </div>
+    <div class="prod-info">
+      <h3>${p.name}</h3><p>${p.desc}</p>
+      <span class="prod-price">${p.price}</span>
+      <button class="prod-btn">Pedir orçamento →</button>
+    </div>
+  </div>`;
+});
+
+// ── STATE ─────────────────────────────────────────────────────
+let chatOpen = false, history = [], typing = false, initiated = false;
+
+// ── CHAT CONTROLS ─────────────────────────────────────────────
+function openChat(tag) {
+  chatOpen = true;
+  document.getElementById('chat-window').classList.remove('hidden');
+  document.getElementById('fab-icon').textContent = '✕';
+  document.getElementById('fab-badge').style.display = 'none';
+  if (!initiated) { initiated = true; initChat(tag); }
+  setTimeout(() => document.getElementById('chat-input').focus(), 350);
+}
+function closeChat() {
+  chatOpen = false;
+  document.getElementById('chat-window').classList.add('hidden');
+  document.getElementById('fab-icon').textContent = '💬';
+}
+function toggleChat() { chatOpen ? closeChat() : openChat(); }
+function openChatWithProduct(tag) {
+  if (!chatOpen) { openChat(tag); }
+  else if (initiated && history.length > 0) { sendMessage(tag); }
+}
+
+// ── INIT ─────────────────────────────────────────────────────
+async function initChat(tag) {
+  showTyping();
+  await delay(900);
+  removeTyping();
+  botMsg("Olá! 👋 Sou o Léo, consultor da SA Lonas.\n\nEstou aqui pra te ajudar a encontrar a cobertura ideal e já calcular o orçamento agora mesmo. Para qual finalidade você precisa?");
+  if (tag) { await delay(300); sendMessage(tag); }
+  else showQRs(["🏠 Cobertura/Garagem","🚛 Caminhão","⛺ Tenda/Evento","🏊 Piscina","☀️ Toldo completo","💎 Policarbonato"]);
+}
+
+// ── RENDER MESSAGES ───────────────────────────────────────────
+function botMsg(text) {
+  if (text.trim() === 'WHATSAPP_REDIRECT' || text.includes('WHATSAPP_REDIRECT')) {
+    showWppCard(); history.push({role:'assistant', content: text}); return;
+  }
+  const msgs = document.getElementById('cht-msgs');
+  const d = document.createElement('div');
+  d.className = 'msg bot';
+  d.innerHTML = `<div class="m-av">🤖</div><div class="m-wrap"><div class="m-bub">${fmt(text)}</div><div class="m-time">${now()}</div></div>`;
+  msgs.appendChild(d);
+  history.push({role:'assistant', content: text});
+  scrollBot();
+}
+
+function userMsg(text) {
+  const msgs = document.getElementById('cht-msgs');
+  const d = document.createElement('div');
+  d.className = 'msg user';
+  d.innerHTML = `<div class="m-av">👤</div><div class="m-wrap"><div class="m-bub">${esc(text)}</div><div class="m-time">${now()}</div></div>`;
+  msgs.appendChild(d);
+  scrollBot();
+}
+
+function showTyping() {
+  const msgs = document.getElementById('cht-msgs');
+  const d = document.createElement('div');
+  d.id = 'typing'; d.className = 'msg bot';
+  d.innerHTML = `<div class="m-av">🤖</div><div class="typing-row"><div class="typing-bub"><div class="ti-dot"></div><div class="ti-dot"></div><div class="ti-dot"></div></div></div>`;
+  msgs.appendChild(d); scrollBot();
+}
+function removeTyping() { const t = document.getElementById('typing'); if (t) t.remove(); }
+
+function showQRs(opts) {
+  const z = document.getElementById('qr-zone'); z.innerHTML = '';
+  const d = document.createElement('div'); d.className = 'qrs';
+  opts.forEach(o => { const b = document.createElement('button'); b.className = 'qr'; b.textContent = o; b.onclick = () => sendMessage(o); d.appendChild(b); });
+  z.appendChild(d);
+}
+function clearQRs() { document.getElementById('qr-zone').innerHTML = ''; }
+
+function showWppCard() {
+  const msgs = document.getElementById('cht-msgs');
+  const d = document.createElement('div'); d.className = 'msg bot';
+  const msg = encodeURIComponent('Olá! Acabei de fazer um orçamento com o consultor virtual da SA Lonas e gostaria de finalizar meu pedido.');
+  d.innerHTML = `
+    <div class="m-av">🤖</div>
+    <div class="m-wrap"><div class="m-bub">
+      Perfeito! Tudo anotado aqui 🎉<br><br>Agora é só confirmar o pagamento com nossa equipe — é rapidinho!
+      <div class="q-card" style="margin-top:12px">
+        <div class="q-title">✅ Pedido em andamento</div>
+        <p style="font-size:.8rem;color:var(--muted);margin-bottom:10px;line-height:1.5">Nossa equipe vai receber seu pedido e enviar os dados de pagamento.</p>
+        <a href="https://wa.me/${WPP_GO}?text=${msg}" target="_blank" class="wpp-btn">📲 Goiânia — Confirmar pedido</a>
+        <a href="https://wa.me/${WPP_DF}?text=${msg}" target="_blank" class="wpp-btn" style="margin-top:7px;background:#128C7E">📲 Brasília/DF — Confirmar pedido</a>
+      </div>
+    </div><div class="m-time">${now()}</div></div>`;
+  msgs.appendChild(d); clearQRs(); scrollBot();
+}
+
+// ── SEND ─────────────────────────────────────────────────────
+async function sendMessage(text) {
+  if (typing || !text.trim()) return;
+  clearQRs(); userMsg(text);
+  history.push({role:'user', content: text});
+  typing = true;
+  document.getElementById('send-btn').disabled = true;
+  showTyping();
+
+  try {
+    // Chama nossa API serverless — sem chaves no frontend
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: history })
+    });
+
+    removeTyping();
+
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error || `Erro ${res.status}`);
+    }
+
+    const data = await res.json();
+    const reply = data.content?.filter(b => b.type === 'text').map(b => b.text).join('') || '';
+    if (reply) botMsg(reply);
+    else throw new Error('Resposta vazia');
+
+  } catch (e) {
+    removeTyping();
+    console.error('[chat]', e.message);
+    const msgs = document.getElementById('cht-msgs');
+    const d = document.createElement('div'); d.className = 'msg bot';
+    d.innerHTML = `<div class="m-av">🤖</div><div class="m-wrap"><div class="m-bub" style="border-color:rgba(239,68,68,.4)">Tive uma instabilidade. Pode reenviar? 🔄<br><small style="color:var(--muted);font-size:.7rem">${e.message}</small></div></div>`;
+    msgs.appendChild(d);
+    history.pop(); scrollBot();
+  } finally {
+    typing = false;
+    document.getElementById('send-btn').disabled = false;
+  }
+}
+
+async function sendUserMsg() {
+  const inp = document.getElementById('chat-input');
+  const text = inp.value.trim();
+  if (!text || typing) return;
+  inp.value = ''; autoResize(inp);
+  await sendMessage(text);
+}
+
+function handleKey(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendUserMsg(); } }
+
+// ── HELPERS ───────────────────────────────────────────────────
+function fmt(t) {
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+          .replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
+}
+function esc(t) { return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function now() { return new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); }
+function scrollBot() { const m = document.getElementById('cht-msgs'); setTimeout(() => m.scrollTop = m.scrollHeight, 60); }
+function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+function autoResize(el) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 100) + 'px'; }
+
+// Auto-open
+setTimeout(() => { if (!chatOpen) openChat(); }, 3000);
+</script>
+</body>
+</html>

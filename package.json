@@ -1,0 +1,12 @@
+{
+  "name": "salonas-demo",
+  "version": "1.0.0",
+  "description": "SA Lonas — Consultor Inteligente de Coberturas",
+  "private": true,
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
