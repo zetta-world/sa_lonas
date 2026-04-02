@@ -220,6 +220,7 @@ footer{padding:40px 5% 28px;border-top:1px solid var(--border)}
   section{padding:56px 4%}
   #chat-window{bottom:0;right:0;left:0;width:100%;border-radius:20px 20px 0 0;height:80vh;transform-origin:bottom center}
   #chat-fab{bottom:20px;right:18px}
+  #chat-fab.chat-open{display:none}
   h2{font-size:2rem}
 }
 </style>
@@ -435,6 +436,7 @@ function openChat(tag) {
   document.getElementById('chat-window').classList.remove('hidden');
   document.getElementById('fab-icon').textContent = '✕';
   document.getElementById('fab-badge').style.display = 'none';
+  document.getElementById('chat-fab').classList.add('chat-open');
   if (!initiated) { initiated = true; initChat(tag); }
   setTimeout(() => document.getElementById('chat-input').focus(), 350);
 }
@@ -442,6 +444,7 @@ function closeChat() {
   chatOpen = false;
   document.getElementById('chat-window').classList.add('hidden');
   document.getElementById('fab-icon').textContent = '💬';
+  document.getElementById('chat-fab').classList.remove('chat-open');
 }
 function toggleChat() { chatOpen ? closeChat() : openChat(); }
 function openChatWithProduct(tag) {
