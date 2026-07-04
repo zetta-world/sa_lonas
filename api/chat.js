@@ -126,9 +126,54 @@ REGRAS ABSOLUTAS
 • SEMPRE responda perguntas sobre vantagens/benefícios completamente
 • SEMPRE conduza para o próximo passo`;
 
+// ── Abuse guards ──────────────────────────────────────────────
+// Rate limit: best-effort in-memory (per serverless instance). Blocks casual
+// abuse; a durable store is only needed if traffic justifies it.
+const RATE_LIMIT = 8;            // requests
+const RATE_WINDOW_MS = 60_000;   // per minute per IP
+const ipHits = new Map();
+
+function clientIp(req) {
+  const fwd = req.headers['x-forwarded-for'];
+  return (typeof fwd === 'string' && fwd.split(',')[0].trim()) || req.socket?.remoteAddress || 'unknown';
+}
+
+function rateLimited(ip) {
+  const now = Date.now();
+  if (ipHits.size > 1000) {
+    for (const [k, v] of ipHits) if (now - v.start > RATE_WINDOW_MS) ipHits.delete(k);
+  }
+  const entry = ipHits.get(ip);
+  if (!entry || now - entry.start > RATE_WINDOW_MS) {
+    ipHits.set(ip, { start: now, count: 1 });
+    return false;
+  }
+  entry.count++;
+  return entry.count > RATE_LIMIT;
+}
+
+// Origin check: browsers send Origin on every POST. Only accept requests
+// coming from this deployment's own host, or from CHAT_ALLOWED_ORIGINS
+// (comma-separated hostnames) when set.
+function allowedOrigin(req) {
+  const source = req.headers.origin || req.headers.referer;
+  if (!source) return null;
+  let url;
+  try { url = new URL(source); } catch { return null; }
+  const allowlist = (process.env.CHAT_ALLOWED_ORIGINS || '')
+    .split(',').map(s => s.trim()).filter(Boolean);
+  const ok = allowlist.length ? allowlist.includes(url.host) : url.host === req.headers.host;
+  return ok ? url.origin : null;
+}
+
+const MAX_MESSAGES = 30;
+const MAX_MESSAGE_CHARS = 4000;
+
 module.exports = async (req, res) => {
-  // CORS para o domínio do projeto
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  // CORS restrito: só o próprio domínio (ou allowlist via env) — nunca "*"
+  const origin = allowedOrigin(req);
+  if (origin) res.setHeader('Access-Control-Allow-Origin', origin);
+  res.setHeader('Vary', 'Origin');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
@@ -140,14 +185,36 @@ module.exports = async (req, res) => {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) {
-    return res.status(500).json({ error: 'API key não configurada no servidor.' });
+  if (!origin) {
+    return res.status(403).json({ error: 'Origem não autorizada.' });
+  }
+
+  if (rateLimited(clientIp(req))) {
+    res.setHeader('Retry-After', '60');
+    return res.status(429).json({ error: 'Muitas requisições. Aguarde um minuto.' });
   }
 
   const { messages } = req.body;
   if (!messages || !Array.isArray(messages)) {
     return res.status(400).json({ error: 'Campo "messages" é obrigatório.' });
+  }
+  if (messages.length > MAX_MESSAGES) {
+    return res.status(400).json({ error: 'Histórico muito longo.' });
+  }
+  const safeMessages = [];
+  for (const m of messages) {
+    if (!m || (m.role !== 'user' && m.role !== 'assistant') || typeof m.content !== 'string') {
+      return res.status(400).json({ error: 'Formato de mensagem inválido.' });
+    }
+    if (m.content.length > MAX_MESSAGE_CHARS) {
+      return res.status(400).json({ error: 'Mensagem muito longa.' });
+    }
+    safeMessages.push({ role: m.role, content: m.content });
+  }
+
+  const apiKey = process.env.ANTHROPIC_API_KEY;
+  if (!apiKey) {
+    return res.status(500).json({ error: 'API key não configurada no servidor.' });
   }
 
   try {
@@ -157,7 +224,7 @@ module.exports = async (req, res) => {
       model: 'claude-sonnet-4-20250514',
       max_tokens: 1024,
       system: SYSTEM_PROMPT,
-      messages,
+      messages: safeMessages,
     });
 
     return res.status(200).json(response);
